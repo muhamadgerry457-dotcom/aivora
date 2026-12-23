@@ -2,29 +2,35 @@
 
 **Intelligence. Collaboration. Creation.**
 
-AIVORA is a private-first workspace concept for planning, building, reviewing, and testing websites and Android applications with a coordinated AI team.
+AIVORA is a private-first workspace for planning, building, reviewing, and testing websites and Android applications with a coordinated AI team.
 
 ## Current status
 
-The repository contains an early frontend foundation:
+The repository contains:
 - Responsive dashboard shell for desktop and mobile.
 - Main navigation for Dashboard, Projects, AI Team, AI Council, Workspace, Activity Center, Approval Center, Usage & Billing, and Settings.
-- Initial visual identity and project status placeholders.
-- Backend security and data-model specifications.
+- Supabase browser/server client helpers and session-refresh middleware.
+- Backend security and data-model documentation.
 
-**Important:** AIVORA is not yet a functioning multi-agent product. Authentication, database provisioning, provider APIs, project persistence, code execution, approvals, and deployment workflows are not implemented.
+**Important:** AIVORA is still an early foundation, not a functioning multi-agent product. The Supabase project and initial database schema exist, but the login UI, complete authentication flow, project persistence, AI provider APIs, code execution, approvals, private Storage policies, and deployment workflows are not implemented yet.
 
 ## Tech stack
 
 - Next.js 15
 - React 19
 - TypeScript
-- Supabase planned for Auth, PostgreSQL, and private Storage
+- Supabase Auth and PostgreSQL
 - Vercel planned for hosting
+
+Supabase packages are pinned to exact versions in `package.json`. A package lockfile still needs to be generated and committed by the build environment.
 
 ## Run locally
 
 Requirements: Node.js 20.9 or newer and npm.
+
+1. Copy `.env.example` to `.env.local`.
+2. Fill in the Supabase project URL and publishable key.
+3. Install dependencies and start the development server:
 
 ```bash
 npm install
@@ -39,14 +45,11 @@ To check the production build:
 npm run build
 ```
 
-## Backend preparation
+## Backend references
 
 - [Backend security baseline](docs/architecture/backend-security.md)
-- [Initial data model draft](docs/architecture/data-model.md)
-- [Supabase setup notes](supabase/README.md)
-- Copy `.env.example` to `.env.local` only after an AIVORA Supabase project is provisioned.
-
-No Supabase project has been provisioned for AIVORA yet. The database design is a draft and has not been applied.
+- [Initial data model](docs/architecture/data-model.md)
+- [Supabase project setup](supabase/README.md)
 
 ## Security principles
 
@@ -54,7 +57,7 @@ No Supabase project has been provisioned for AIVORA yet. The database design is 
 - Supabase publishable keys may be used in the browser only with correctly configured Row Level Security.
 - Secret/service-role keys and AI provider keys must stay server-side.
 - Untrusted project code must never execute on the main application server.
-- Private project data must be isolated per user and protected by server-side authorization and database policies.
+- Review role permissions and RLS policies before inviting users or making AIVORA public.
 
 ## Development workflow
 

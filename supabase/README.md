@@ -1,26 +1,33 @@
 # Supabase setup for AIVORA
 
-This folder is reserved for Supabase configuration and reviewed migrations.
+This folder documents the Supabase project and reviewed database setup for AIVORA.
 
 ## Current state
 
-There is no AIVORA-specific Supabase project connected yet. Do not use an unrelated project. No database tables, Auth settings, or Storage buckets have been created for AIVORA.
+- Dedicated Supabase project: `aivora`
+- Region: Singapore (`ap-southeast-1`)
+- Project status: healthy
+- Initial schema migration: applied successfully
+- Public tables have Row Level Security enabled.
+- The Next.js app has Supabase browser/server client helpers and session-refresh middleware on the foundation branch.
+- The login UI and end-to-end authentication flow are not implemented yet.
+- Storage buckets and private file policies are not configured yet.
 
-## Before provisioning
+## Local environment
 
-- Select the organization that should own the AIVORA project.
-- Review the quoted cost and plan limits before creating anything.
-- Choose a region close to the initial users, subject to availability and the selected plan.
-- Keep the project private and use a development environment first.
+Copy `.env.example` to `.env.local` and fill in:
 
-## When a project is ready
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 
-1. Create migrations with `supabase migration new <descriptive_name>`; do not invent migration timestamps.
-2. Review SQL and RLS policies before applying.
-3. Apply and test against the development project.
-4. Run Supabase security/performance checks.
-5. Configure private Storage policies.
-6. Add the project URL and publishable key to local environment settings. Never commit real values.
-7. Configure server-only provider credentials in the hosting provider's encrypted environment settings.
+The publishable key is intended for browser use with correct RLS. Never place secret/service-role keys or AI provider keys in any `NEXT_PUBLIC_*` variable, commit them to Git, or paste them into chat.
+
+## Database changes
+
+- Review SQL and RLS policies before applying.
+- Keep schema changes in reviewed migrations.
+- Test access as unauthenticated and authenticated users.
+- Run Supabase security and performance advisors before public release.
+- Configure private Storage policies before enabling file uploads.
 
 See [backend security](../docs/architecture/backend-security.md) and [data model](../docs/architecture/data-model.md).
