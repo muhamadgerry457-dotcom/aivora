@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { signOut } from "@/app/actions";
 
 const navigation = [
@@ -79,7 +80,7 @@ export default function Home() {
                 <div className="eyebrow">INTELLIGENCE. COLLABORATION. CREATION.</div>
                 <h2>Build something extraordinary.</h2>
                 <p>Rencanakan, bangun, dan tingkatkan website maupun aplikasi Android dengan tim AI yang saling berkolaborasi, menguji, dan meninjau hasil kerja.</p>
-                <button className="primary-button" onClick={() => selectPage("Projects")}>Jelajahi ruang proyek <span aria-hidden="true">→</span></button>
+                <Link className="primary-button" href="/projects">Jelajahi ruang proyek <span aria-hidden="true">→</span></Link>
               </div>
             </section>
 
