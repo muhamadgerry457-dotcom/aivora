@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { signOut } from "@/app/actions";
 
 const navigation = [
   { label: "Dashboard", icon: "⌂" },
@@ -60,7 +61,7 @@ export default function Home() {
         <div className="sidebar-bottom">
           <div className="profile-mini">
             <div className="avatar">A</div>
-            <div><div className="profile-name">Workspace Owner</div><div className="profile-role">Private workspace</div></div>
+            <div className="profile-details"><div className="profile-name">Workspace Owner</div><div className="profile-role">Private workspace</div></div><form action={signOut}><button className="logout-button" type="submit">Keluar</button></form>
           </div>
         </div>
       </aside>
