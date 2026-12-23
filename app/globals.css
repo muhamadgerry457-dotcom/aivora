@@ -166,3 +166,45 @@ h1 { font-size: clamp(27px, 4vw, 38px); letter-spacing: -.04em; margin: 9px 0 8p
 .logout-button { border: 1px solid var(--line); border-radius: 9px; padding: 7px 9px; color: #b8c5e2; background: rgba(255,255,255,.04); font-size: 10px; }
 .logout-button:hover { border-color: rgba(255,255,255,.3); color: white; }
 @media (max-width: 420px) { .auth-card { padding: 25px 20px; border-radius: 19px; } }
+
+/* Projects module */
+.projects-page { min-height: 100vh; width: min(1180px, 100%); margin: 0 auto; padding: 34px clamp(16px, 4vw, 48px) 54px; }
+.projects-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 28px; }
+.projects-back { display: inline-flex; color: #a9bbff; font-size: 12px; margin-bottom: 24px; }
+.projects-header h1 { margin: 8px 0; font-size: clamp(30px, 5vw, 42px); }
+.projects-muted { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 0; }
+.projects-private { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 99px; padding: 9px 12px; color: #aebde2; font-size: 11px; white-space: nowrap; }
+.projects-private span { width: 7px; height: 7px; border-radius: 50%; background: #5ce1b5; }
+.projects-layout { display: grid; grid-template-columns: minmax(280px, .82fr) minmax(0, 1.3fr); gap: 16px; align-items: start; }
+.projects-panel { min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 19px; background: var(--panel); backdrop-filter: blur(16px); }
+.projects-panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; }
+.projects-panel-heading h2 { margin: 0 0 5px; font: 600 17px "Space Grotesk", sans-serif; }
+.projects-panel-heading p { margin: 0; color: var(--muted); font-size: 11px; }
+.projects-plus, .projects-count { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: rgba(109,140,255,.14); color: #b7c5ff; font-size: 18px; }
+.projects-count { font-size: 12px; font-weight: 700; }
+.projects-form { display: grid; gap: 9px; }
+.projects-form label { margin-top: 8px; color: #cbd4e9; font-size: 12px; font-weight: 600; }
+.projects-form input, .projects-form textarea, .projects-form select { width: 100%; border: 1px solid var(--line); border-radius: 11px; padding: 12px 13px; color: var(--text); background: rgba(5,10,23,.62); outline: none; font: inherit; font-size: 12px; }
+.projects-form textarea { resize: vertical; min-height: 88px; }
+.projects-form input:focus, .projects-form textarea:focus, .projects-form select:focus { border-color: rgba(109,140,255,.7); box-shadow: 0 0 0 3px rgba(109,140,255,.1); }
+.projects-form select option { background: #111a31; }
+.projects-button { display: inline-flex; justify-content: center; align-items: center; gap: 12px; width: fit-content; border: 0; border-radius: 11px; margin-top: 12px; padding: 12px 17px; color: white; background: linear-gradient(110deg, #6688ff, #9678f5); box-shadow: 0 8px 24px rgba(103,128,255,.2); font-size: 12px; font-weight: 700; cursor: pointer; }
+.projects-button:hover { filter: brightness(1.1); }
+.projects-hint { color: #7887a5; font-size: 10px; line-height: 1.6; margin: 5px 0 0; }
+.projects-empty { display: grid; justify-items: center; text-align: center; padding: 46px 16px; border: 1px dashed rgba(157,178,226,.2); border-radius: 14px; }
+.projects-empty-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: rgba(109,140,255,.13); color: #b5c3ff; font-size: 24px; }
+.projects-empty h3 { margin: 14px 0 6px; font: 600 14px "Space Grotesk", sans-serif; }
+.projects-empty p { margin: 0; color: var(--muted); font-size: 11px; }
+.projects-items { display: grid; gap: 10px; }
+.projects-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.025); }
+.projects-item-icon { display: grid; place-items: center; flex: 0 0 38px; height: 38px; border-radius: 12px; background: rgba(109,140,255,.13); color: #b5c3ff; }
+.projects-item-main { flex: 1; min-width: 0; }
+.projects-item h3 { margin: 1px 0 5px; font: 600 13px "Space Grotesk", sans-serif; overflow-wrap: anywhere; }
+.projects-item p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.projects-item-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.projects-item-meta span { border: 1px solid var(--line); border-radius: 99px; padding: 5px 8px; color: #aebde2; font-size: 9px; }
+.projects-item-arrow { color: #8397d8; }
+.projects-alert { margin: 0 0 16px; padding: 12px 14px; border: 1px solid rgba(255,143,164,.25); border-radius: 12px; color: #ffb4c2; background: rgba(255,100,130,.07); font-size: 12px; }
+.projects-alert.success { border-color: rgba(92,225,181,.2); color: #9cebd0; background: rgba(92,225,181,.07); }
+.projects-footnote { margin: 24px 0 0; text-align: center; color: #66728e; font-size: 10px; }
+@media (max-width: 760px) { .projects-page { padding-top: 24px; } .projects-header { align-items: flex-start; flex-direction: column; } .projects-layout { grid-template-columns: 1fr; } .projects-panel { padding: 18px; } .projects-button { width: 100%; min-height: 44px; } }
