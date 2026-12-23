@@ -143,9 +143,15 @@ export default function Home() {
 
       <nav className="mobile-nav" aria-label="Navigasi mobile">
         {navigation.slice(0, 5).map((item) => (
-          <button key={item.label} className={active === item.label ? "active" : ""} onClick={() => selectPage(item.label)}>
-            <span aria-hidden="true">{item.icon}</span><span>{item.label === "Dashboard" ? "Home" : item.label === "Projects" ? "Projects" : item.label === "AI Team" ? "AI Team" : item.label === "AI Council" ? "Council" : "Workspace"}</span>
-          </button>
+          item.label === "Projects" ? (
+            <Link key={item.label} href="/projects" className="mobile-nav-link">
+              <span aria-hidden="true">{item.icon}</span><span>Projects</span>
+            </Link>
+          ) : (
+            <button key={item.label} className={active === item.label ? "active" : ""} onClick={() => selectPage(item.label)}>
+              <span aria-hidden="true">{item.icon}</span><span>{item.label === "Dashboard" ? "Home" : item.label === "AI Team" ? "AI Team" : item.label === "AI Council" ? "Council" : "Workspace"}</span>
+            </button>
+          )
         ))}
       </nav>
     </div>
