@@ -208,4 +208,7 @@ h1 { font-size: clamp(27px, 4vw, 38px); letter-spacing: -.04em; margin: 9px 0 8p
 .projects-alert.success { border-color: rgba(92,225,181,.2); color: #9cebd0; background: rgba(92,225,181,.07); }
 .projects-footnote { margin: 24px 0 0; text-align: center; color: #66728e; font-size: 10px; }
 @media (max-width: 760px) { .projects-page { padding-top: 24px; } .projects-header { align-items: flex-start; flex-direction: column; } .projects-layout { grid-template-columns: 1fr; } .projects-panel { padding: 18px; } .projects-button { width: 100%; min-height: 44px; } }
-\n.mobile-nav-link { display: grid; justify-items: center; gap: 4px; padding: 5px 7px; color: #8290ae; font-size: 9px; text-decoration: none; }\n.mobile-nav-link span:first-child { font-size: 16px; }\n.mobile-nav-link:hover { color: #a9bbff; }\n
+
+.mobile-nav-link { display: grid; justify-items: center; gap: 4px; padding: 5px 7px; color: #8290ae; font-size: 9px; text-decoration: none; }
+.mobile-nav-link span:first-child { font-size: 16px; }
+.mobile-nav-link:hover { color: #a9bbff; }
