@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { signOut } from "@/app/actions";
+import { createClient as createBrowserClient } from "@/lib/supabase/client";
 
 const navigation = [
   { label: "Dashboard", icon: "⌂" },
@@ -32,6 +33,16 @@ const team = [
 export default function Home() {
   const [active, setActive] = useState("Dashboard");
   const [notice, setNotice] = useState("AIVORA masih dalam tahap fondasi. Hubungkan penyedia AI dan buat proyek setelah konfigurasi backend siap.");
+  const [projectCount, setProjectCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    const loadProjectCount = async () => {
+      const supabase = createBrowserClient();
+      const { count, error } = await supabase.from("projects").select("id", { count: "exact", head: true });
+      if (!error) setProjectCount(count ?? 0);
+    };
+    void loadProjectCount();
+  }, []);
 
   const selectPage = (label: string) => {
     setActive(label);
@@ -89,7 +100,7 @@ export default function Home() {
               {stats.map((stat) => (
                 <article className="stat-card" key={stat.label}>
                   <div className="stat-top"><span>{stat.label}</span><span className="stat-icon">{stat.icon}</span></div>
-                  <div className="stat-value">{stat.value}</div><div className="stat-note">{stat.note}</div>
+                  <div className="stat-value">{stat.label === "Total Projects" ? (projectCount === null ? "—" : projectCount) : stat.value}</div><div className="stat-note">{stat.label === "Total Projects" && projectCount !== null ? (projectCount === 1 ? "1 proyek tersimpan" : `${projectCount} proyek tersimpan`) : stat.note}</div>
                 </article>
               ))}
             </section>
