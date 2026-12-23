@@ -64,9 +64,15 @@ export default function Home() {
           <div className="nav-label">WORKSPACE MENU</div>
           <nav className="nav-list" aria-label="Navigasi utama">
             {navigation.map((item) => (
-              <button key={item.label} className={`nav-item ${active === item.label ? "active" : ""}`} onClick={() => selectPage(item.label)}>
-                <span className="nav-icon" aria-hidden="true">{item.icon}</span>{item.label}
-              </button>
+              item.label === "Projects" || item.label === "AI Team" ? (
+                <Link key={item.label} href={item.label === "Projects" ? "/projects" : "/ai-team"} className="nav-item">
+                  <span className="nav-icon" aria-hidden="true">{item.icon}</span>{item.label}
+                </Link>
+              ) : (
+                <button key={item.label} className={`nav-item ${active === item.label ? "active" : ""}`} onClick={() => selectPage(item.label)}>
+                  <span className="nav-icon" aria-hidden="true">{item.icon}</span>{item.label}
+                </button>
+              )
             ))}
           </nav>
         </div>
@@ -143,9 +149,9 @@ export default function Home() {
 
       <nav className="mobile-nav" aria-label="Navigasi mobile">
         {navigation.slice(0, 5).map((item) => (
-          item.label === "Projects" ? (
-            <Link key={item.label} href="/projects" className="mobile-nav-link">
-              <span aria-hidden="true">{item.icon}</span><span>Projects</span>
+          item.label === "Projects" || item.label === "AI Team" ? (
+            <Link key={item.label} href={item.label === "Projects" ? "/projects" : "/ai-team"} className="mobile-nav-link">
+              <span aria-hidden="true">{item.icon}</span><span>{item.label}</span>
             </Link>
           ) : (
             <button key={item.label} className={active === item.label ? "active" : ""} onClick={() => selectPage(item.label)}>
