@@ -63,7 +63,7 @@ export default async function ProjectsPage({
       </header>
 
       {params.created === "1" && <p className="projects-alert success" role="status">Proyek berhasil dibuat dan disimpan.</p>}
-      {params.error && <p className="projects-alert" role="alert">{decodeURIComponent(params.error)}</p>}
+      {params.error && <p className="projects-alert" role="alert">{params.error}</p>}
       {error && <p className="projects-alert" role="alert">Proyek belum dapat dimuat. Coba muat ulang halaman.</p>}
 
       <section className="projects-layout">
